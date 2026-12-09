@@ -1,0 +1,9 @@
+
+streamlit
+torch
+transformers
+peft
+accelerate
+bitsandbytes
+pymupdf
+sentencepiece
