@@ -1,9 +1,12 @@
 
 streamlit
-torch
+fastapi
+uvicorn
 transformers
 peft
+torch
 accelerate
 bitsandbytes
 pymupdf
+requests
 sentencepiece
