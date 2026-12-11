@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pymupdf
 import requests
@@ -143,7 +144,7 @@ if uploaded_pdf is not None:
 
                         st.session_state["generated_quiz"] = quiz
                         st.session_state["rejection_reasons"] = (
-                            result.get("rejection_reasons", [])
+                            result.get("rejected_reasons", [])
                         )
                         st.session_state["pdf_name"] = uploaded_pdf.name
                         st.session_state["submitted_answers"] = None
@@ -163,9 +164,9 @@ if uploaded_pdf is not None:
                                 "The API did not return any verified MCQs. "
                                 "Check the rejection details below."
                             )
-                            if result.get("rejection_reasons"):
+                            if result.get("rejected_reasons"):
                                 with st.expander("Why were MCQs rejected?"):
-                                    for reason in result["rejection_reasons"]:
+                                    for reason in result["rejected_reasons"]:
                                         st.write(f"- {reason}")
 
                 except requests.Timeout:
